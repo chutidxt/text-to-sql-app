@@ -1,0 +1,2545 @@
+{
+  "generatedAt": "2026-11-26T19:48:24.308Z",
+  "databases": {
+    "sakila": {
+      "id": "sakila",
+      "label": "Sakila DVD Rental",
+      "description": "ฐานข้อมูลร้านเช่าภาพยนตร์ Sakila (ภาพยนตร์ นักแสดง หมวดหมู่ ลูกค้า การเช่า การชำระเงิน ร้านสาขา)",
+      "fileUrl": "/databases/sakila.sqlite",
+      "sizeBytes": 4911104,
+      "tables": [
+        {
+          "name": "actor",
+          "type": "table",
+          "rowCount": 200,
+          "columns": [
+            {
+              "name": "actor_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "first_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "actor_id": 1,
+              "first_name": "PENELOPE",
+              "last_name": "GUINESS",
+              "last_update": "2006-02-15 04:34:33"
+            },
+            {
+              "actor_id": 2,
+              "first_name": "NICK",
+              "last_name": "WAHLBERG",
+              "last_update": "2006-02-15 04:34:33"
+            },
+            {
+              "actor_id": 3,
+              "first_name": "ED",
+              "last_name": "CHASE",
+              "last_update": "2006-02-15 04:34:33"
+            }
+          ]
+        },
+        {
+          "name": "address",
+          "type": "table",
+          "rowCount": 603,
+          "columns": [
+            {
+              "name": "address_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "address",
+              "type": "VARCHAR(50)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "address2",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "district",
+              "type": "VARCHAR(20)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "city_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "postal_code",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "phone",
+              "type": "VARCHAR(20)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "location",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "city_id",
+              "table": "city",
+              "to": "city_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "address_id": 1,
+              "address": "47 MySakila Drive",
+              "address2": null,
+              "district": "Alberta",
+              "city_id": 300,
+              "postal_code": "",
+              "phone": "",
+              "location": "<BLOB 25 bytes>",
+              "last_update": "2014-09-25 22:30:27"
+            },
+            {
+              "address_id": 2,
+              "address": "28 MySQL Boulevard",
+              "address2": null,
+              "district": "QLD",
+              "city_id": 576,
+              "postal_code": "",
+              "phone": "",
+              "location": "<BLOB 25 bytes>",
+              "last_update": "2014-09-25 22:30:09"
+            },
+            {
+              "address_id": 3,
+              "address": "23 Workhaven Lane",
+              "address2": null,
+              "district": "Alberta",
+              "city_id": 300,
+              "postal_code": "",
+              "phone": "14033335568",
+              "location": "<BLOB 25 bytes>",
+              "last_update": "2014-09-25 22:30:27"
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "type": "table",
+          "rowCount": 16,
+          "columns": [
+            {
+              "name": "category_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "VARCHAR(25)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "category_id": 1,
+              "name": "Action",
+              "last_update": "2006-02-15 04:46:27"
+            },
+            {
+              "category_id": 2,
+              "name": "Animation",
+              "last_update": "2006-02-15 04:46:27"
+            },
+            {
+              "category_id": 3,
+              "name": "Children",
+              "last_update": "2006-02-15 04:46:27"
+            }
+          ]
+        },
+        {
+          "name": "city",
+          "type": "table",
+          "rowCount": 600,
+          "columns": [
+            {
+              "name": "city_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "city",
+              "type": "VARCHAR(50)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "country_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "country_id",
+              "table": "country",
+              "to": "country_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "city_id": 1,
+              "city": "A Coruña (La Coruña)",
+              "country_id": 87,
+              "last_update": "2006-02-15 04:45:25"
+            },
+            {
+              "city_id": 2,
+              "city": "Abha",
+              "country_id": 82,
+              "last_update": "2006-02-15 04:45:25"
+            },
+            {
+              "city_id": 3,
+              "city": "Abu Dhabi",
+              "country_id": 101,
+              "last_update": "2006-02-15 04:45:25"
+            }
+          ]
+        },
+        {
+          "name": "country",
+          "type": "table",
+          "rowCount": 109,
+          "columns": [
+            {
+              "name": "country_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "country",
+              "type": "VARCHAR(50)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "country_id": 1,
+              "country": "Afghanistan",
+              "last_update": "2006-02-15 04:44:00"
+            },
+            {
+              "country_id": 2,
+              "country": "Algeria",
+              "last_update": "2006-02-15 04:44:00"
+            },
+            {
+              "country_id": 3,
+              "country": "American Samoa",
+              "last_update": "2006-02-15 04:44:00"
+            }
+          ]
+        },
+        {
+          "name": "customer",
+          "type": "table",
+          "rowCount": 599,
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "store_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "first_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "email",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "address_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "active",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "1"
+            },
+            {
+              "name": "create_date",
+              "type": "DATETIME",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "store_id",
+              "table": "store",
+              "to": "store_id"
+            },
+            {
+              "from": "address_id",
+              "table": "address",
+              "to": "address_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "customer_id": 1,
+              "store_id": 1,
+              "first_name": "MARY",
+              "last_name": "SMITH",
+              "email": "MARY.SMITH@sakilacustomer.org",
+              "address_id": 5,
+              "active": 1,
+              "create_date": "2006-02-14 22:04:36",
+              "last_update": "2006-02-15 04:57:20"
+            },
+            {
+              "customer_id": 2,
+              "store_id": 1,
+              "first_name": "PATRICIA",
+              "last_name": "JOHNSON",
+              "email": "PATRICIA.JOHNSON@sakilacustomer.org",
+              "address_id": 6,
+              "active": 1,
+              "create_date": "2006-02-14 22:04:36",
+              "last_update": "2006-02-15 04:57:20"
+            },
+            {
+              "customer_id": 3,
+              "store_id": 1,
+              "first_name": "LINDA",
+              "last_name": "WILLIAMS",
+              "email": "LINDA.WILLIAMS@sakilacustomer.org",
+              "address_id": 7,
+              "active": 1,
+              "create_date": "2006-02-14 22:04:36",
+              "last_update": "2006-02-15 04:57:20"
+            }
+          ]
+        },
+        {
+          "name": "film",
+          "type": "table",
+          "rowCount": 1000,
+          "columns": [
+            {
+              "name": "film_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "title",
+              "type": "VARCHAR(128)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "release_year",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "language_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "original_language_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "rental_duration",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "3"
+            },
+            {
+              "name": "rental_rate",
+              "type": "DECIMAL(4,2)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "4.99"
+            },
+            {
+              "name": "length",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "replacement_cost",
+              "type": "DECIMAL(5,2)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "19.99"
+            },
+            {
+              "name": "rating",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "'G'"
+            },
+            {
+              "name": "special_features",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "original_language_id",
+              "table": "language",
+              "to": "language_id"
+            },
+            {
+              "from": "language_id",
+              "table": "language",
+              "to": "language_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "film_id": 1,
+              "title": "ACADEMY DINOSAUR",
+              "description": "A Epic Drama of a Feminist And a Mad Scientist who must Battle a Teacher in T...",
+              "release_year": 2006,
+              "language_id": 1,
+              "original_language_id": null,
+              "rental_duration": 6,
+              "rental_rate": 0.99,
+              "length": 86,
+              "replacement_cost": 20.99,
+              "rating": "PG",
+              "special_features": "Deleted Scenes,Behind the Scenes",
+              "last_update": "2006-02-15 05:03:42"
+            },
+            {
+              "film_id": 2,
+              "title": "ACE GOLDFINGER",
+              "description": "A Astounding Epistle of a Database Administrator And a Explorer who must Find...",
+              "release_year": 2006,
+              "language_id": 1,
+              "original_language_id": null,
+              "rental_duration": 3,
+              "rental_rate": 4.99,
+              "length": 48,
+              "replacement_cost": 12.99,
+              "rating": "G",
+              "special_features": "Trailers,Deleted Scenes",
+              "last_update": "2006-02-15 05:03:42"
+            },
+            {
+              "film_id": 3,
+              "title": "ADAPTATION HOLES",
+              "description": "A Astounding Reflection of a Lumberjack And a Car who must Sink a Lumberjack ...",
+              "release_year": 2006,
+              "language_id": 1,
+              "original_language_id": null,
+              "rental_duration": 7,
+              "rental_rate": 2.99,
+              "length": 50,
+              "replacement_cost": 18.99,
+              "rating": "NC-17",
+              "special_features": "Trailers,Deleted Scenes",
+              "last_update": "2006-02-15 05:03:42"
+            }
+          ]
+        },
+        {
+          "name": "film_actor",
+          "type": "table",
+          "rowCount": 5462,
+          "columns": [
+            {
+              "name": "actor_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "film_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "film_id",
+              "table": "film",
+              "to": "film_id"
+            },
+            {
+              "from": "actor_id",
+              "table": "actor",
+              "to": "actor_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "actor_id": 1,
+              "film_id": 1,
+              "last_update": "2006-02-15 05:05:03"
+            },
+            {
+              "actor_id": 1,
+              "film_id": 23,
+              "last_update": "2006-02-15 05:05:03"
+            },
+            {
+              "actor_id": 1,
+              "film_id": 25,
+              "last_update": "2006-02-15 05:05:03"
+            }
+          ]
+        },
+        {
+          "name": "film_category",
+          "type": "table",
+          "rowCount": 1000,
+          "columns": [
+            {
+              "name": "film_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "category_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "category_id",
+              "table": "category",
+              "to": "category_id"
+            },
+            {
+              "from": "film_id",
+              "table": "film",
+              "to": "film_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "film_id": 1,
+              "category_id": 6,
+              "last_update": "2006-02-15 05:07:09"
+            },
+            {
+              "film_id": 2,
+              "category_id": 11,
+              "last_update": "2006-02-15 05:07:09"
+            },
+            {
+              "film_id": 3,
+              "category_id": 6,
+              "last_update": "2006-02-15 05:07:09"
+            }
+          ]
+        },
+        {
+          "name": "film_text",
+          "type": "table",
+          "rowCount": 1000,
+          "columns": [
+            {
+              "name": "film_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "title",
+              "type": "VARCHAR(255)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "film_id": 1,
+              "title": "ACADEMY DINOSAUR",
+              "description": "A Epic Drama of a Feminist And a Mad Scientist who must Battle a Teacher in T..."
+            },
+            {
+              "film_id": 2,
+              "title": "ACE GOLDFINGER",
+              "description": "A Astounding Epistle of a Database Administrator And a Explorer who must Find..."
+            },
+            {
+              "film_id": 3,
+              "title": "ADAPTATION HOLES",
+              "description": "A Astounding Reflection of a Lumberjack And a Car who must Sink a Lumberjack ..."
+            }
+          ]
+        },
+        {
+          "name": "inventory",
+          "type": "table",
+          "rowCount": 4581,
+          "columns": [
+            {
+              "name": "inventory_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "film_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "store_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "film_id",
+              "table": "film",
+              "to": "film_id"
+            },
+            {
+              "from": "store_id",
+              "table": "store",
+              "to": "store_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "inventory_id": 1,
+              "film_id": 1,
+              "store_id": 1,
+              "last_update": "2006-02-15 05:09:17"
+            },
+            {
+              "inventory_id": 2,
+              "film_id": 1,
+              "store_id": 1,
+              "last_update": "2006-02-15 05:09:17"
+            },
+            {
+              "inventory_id": 3,
+              "film_id": 1,
+              "store_id": 1,
+              "last_update": "2006-02-15 05:09:17"
+            }
+          ]
+        },
+        {
+          "name": "language",
+          "type": "table",
+          "rowCount": 6,
+          "columns": [
+            {
+              "name": "language_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "CHAR(20)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "language_id": 1,
+              "name": "English",
+              "last_update": "2006-02-15 05:02:19"
+            },
+            {
+              "language_id": 2,
+              "name": "Italian",
+              "last_update": "2006-02-15 05:02:19"
+            },
+            {
+              "language_id": 3,
+              "name": "Japanese",
+              "last_update": "2006-02-15 05:02:19"
+            }
+          ]
+        },
+        {
+          "name": "payment",
+          "type": "table",
+          "rowCount": 16044,
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "customer_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "staff_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "rental_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "amount",
+              "type": "DECIMAL(5,2)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "payment_date",
+              "type": "DATETIME",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "staff_id",
+              "table": "staff",
+              "to": "staff_id"
+            },
+            {
+              "from": "customer_id",
+              "table": "customer",
+              "to": "customer_id"
+            },
+            {
+              "from": "rental_id",
+              "table": "rental",
+              "to": "rental_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "payment_id": 1,
+              "customer_id": 1,
+              "staff_id": 1,
+              "rental_id": 76,
+              "amount": 2.99,
+              "payment_date": "2005-05-25 11:30:37",
+              "last_update": "2006-02-15 22:12:30"
+            },
+            {
+              "payment_id": 2,
+              "customer_id": 1,
+              "staff_id": 1,
+              "rental_id": 573,
+              "amount": 0.99,
+              "payment_date": "2005-05-28 10:35:23",
+              "last_update": "2006-02-15 22:12:30"
+            },
+            {
+              "payment_id": 3,
+              "customer_id": 1,
+              "staff_id": 1,
+              "rental_id": 1185,
+              "amount": 5.99,
+              "payment_date": "2005-06-15 00:54:12",
+              "last_update": "2006-02-15 22:12:30"
+            }
+          ]
+        },
+        {
+          "name": "rental",
+          "type": "table",
+          "rowCount": 16044,
+          "columns": [
+            {
+              "name": "rental_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "rental_date",
+              "type": "DATETIME",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "inventory_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "customer_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "return_date",
+              "type": "DATETIME",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "staff_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "customer_id",
+              "table": "customer",
+              "to": "customer_id"
+            },
+            {
+              "from": "inventory_id",
+              "table": "inventory",
+              "to": "inventory_id"
+            },
+            {
+              "from": "staff_id",
+              "table": "staff",
+              "to": "staff_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "rental_id": 1,
+              "rental_date": "2005-05-24 22:53:30",
+              "inventory_id": 367,
+              "customer_id": 130,
+              "return_date": "2005-05-26 22:04:30",
+              "staff_id": 1,
+              "last_update": "2006-02-15 21:30:53"
+            },
+            {
+              "rental_id": 2,
+              "rental_date": "2005-05-24 22:54:33",
+              "inventory_id": 1525,
+              "customer_id": 459,
+              "return_date": "2005-05-28 19:40:33",
+              "staff_id": 1,
+              "last_update": "2006-02-15 21:30:53"
+            },
+            {
+              "rental_id": 3,
+              "rental_date": "2005-05-24 23:03:39",
+              "inventory_id": 1711,
+              "customer_id": 408,
+              "return_date": "2005-06-01 22:12:39",
+              "staff_id": 1,
+              "last_update": "2006-02-15 21:30:53"
+            }
+          ]
+        },
+        {
+          "name": "staff",
+          "type": "table",
+          "rowCount": 2,
+          "columns": [
+            {
+              "name": "staff_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "first_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_name",
+              "type": "VARCHAR(45)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "address_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "picture",
+              "type": "BLOB",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "email",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "store_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "active",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "1"
+            },
+            {
+              "name": "username",
+              "type": "VARCHAR(16)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "password",
+              "type": "VARCHAR(40)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": "NULL"
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "address_id",
+              "table": "address",
+              "to": "address_id"
+            },
+            {
+              "from": "store_id",
+              "table": "store",
+              "to": "store_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "staff_id": 1,
+              "first_name": "Mike",
+              "last_name": "Hillyer",
+              "address_id": 3,
+              "picture": "<BLOB 36365 bytes>",
+              "email": "Mike.Hillyer@sakilastaff.com",
+              "store_id": 1,
+              "active": 1,
+              "username": "Mike",
+              "password": "8cb2237d0679ca88db6464eac60da96345513964",
+              "last_update": "2006-02-15 03:57:16"
+            },
+            {
+              "staff_id": 2,
+              "first_name": "Jon",
+              "last_name": "Stephens",
+              "address_id": 4,
+              "picture": null,
+              "email": "Jon.Stephens@sakilastaff.com",
+              "store_id": 2,
+              "active": 1,
+              "username": "Jon",
+              "password": null,
+              "last_update": "2006-02-15 03:57:16"
+            }
+          ]
+        },
+        {
+          "name": "store",
+          "type": "table",
+          "rowCount": 2,
+          "columns": [
+            {
+              "name": "store_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "manager_staff_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "address_id",
+              "type": "INTEGER",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_update",
+              "type": "TIMESTAMP",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": "CURRENT_TIMESTAMP"
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "address_id",
+              "table": "address",
+              "to": "address_id"
+            },
+            {
+              "from": "manager_staff_id",
+              "table": "staff",
+              "to": "staff_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "store_id": 1,
+              "manager_staff_id": 1,
+              "address_id": 1,
+              "last_update": "2006-02-15 04:57:12"
+            },
+            {
+              "store_id": 2,
+              "manager_staff_id": 2,
+              "address_id": 2,
+              "last_update": "2006-02-15 04:57:12"
+            }
+          ]
+        }
+      ],
+      "views": [
+        {
+          "name": "actor_info",
+          "type": "view",
+          "rowCount": 200,
+          "columns": [
+            {
+              "name": "actor_id",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "first_name",
+              "type": "VARCHAR(45)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "last_name",
+              "type": "VARCHAR(45)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "film_info",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "actor_id": 58,
+              "first_name": "CHRISTIAN",
+              "last_name": "AKROYD",
+              "film_info": "Children: BACKLASH UNDEFEATED,Children: BETRAYED REAR,Comedy: CAPER MOTIONS,F..."
+            },
+            {
+              "actor_id": 92,
+              "first_name": "KIRSTEN",
+              "last_name": "AKROYD",
+              "film_info": "New: BOULEVARD MOB,Family: BRAVEHEART HUMAN,Travel: BUCKET BROTHERHOOD,Foreig..."
+            },
+            {
+              "actor_id": 182,
+              "first_name": "DEBBIE",
+              "last_name": "AKROYD",
+              "film_info": "Drama: APOLLO TEEN,Animation: CLUB GRAFFITI,Horror: FAMILY SWEET,Comedy: FLIN..."
+            }
+          ]
+        },
+        {
+          "name": "customer_list",
+          "type": "view",
+          "rowCount": 599,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "address",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "zip code",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "phone",
+              "type": "VARCHAR(20)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "city",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "country",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "notes",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "SID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "ID": 1,
+              "name": "MARY SMITH",
+              "address": "1913 Hanoi Way",
+              "zip code": "35200",
+              "phone": "28303384290",
+              "city": "Sasebo",
+              "country": "Japan",
+              "notes": "active",
+              "SID": 1
+            },
+            {
+              "ID": 2,
+              "name": "PATRICIA JOHNSON",
+              "address": "1121 Loja Avenue",
+              "zip code": "17886",
+              "phone": "838635286649",
+              "city": "San Bernardino",
+              "country": "United States",
+              "notes": "active",
+              "SID": 1
+            },
+            {
+              "ID": 3,
+              "name": "LINDA WILLIAMS",
+              "address": "692 Joliet Street",
+              "zip code": "83579",
+              "phone": "448477190408",
+              "city": "Athenai",
+              "country": "Greece",
+              "notes": "active",
+              "SID": 1
+            }
+          ]
+        },
+        {
+          "name": "film_list",
+          "type": "view",
+          "rowCount": 1000,
+          "columns": [
+            {
+              "name": "FID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "title",
+              "type": "VARCHAR(128)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "category",
+              "type": "VARCHAR(25)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "price",
+              "type": "DECIMAL(4,2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "length",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "rating",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "actors",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "FID": 1,
+              "title": "ACADEMY DINOSAUR",
+              "description": "A Epic Drama of a Feminist And a Mad Scientist who must Battle a Teacher in T...",
+              "category": "Documentary",
+              "price": 0.99,
+              "length": 86,
+              "rating": "PG",
+              "actors": "PENELOPE GUINESS, CHRISTIAN GABLE, LUCILLE TRACY, SANDRA PECK, JOHNNY CAGE, M..."
+            },
+            {
+              "FID": 2,
+              "title": "ACE GOLDFINGER",
+              "description": "A Astounding Epistle of a Database Administrator And a Explorer who must Find...",
+              "category": "Horror",
+              "price": 4.99,
+              "length": 48,
+              "rating": "G",
+              "actors": "BOB FAWCETT, MINNIE ZELLWEGER, SEAN GUINESS, CHRIS DEPP"
+            },
+            {
+              "FID": 3,
+              "title": "ADAPTATION HOLES",
+              "description": "A Astounding Reflection of a Lumberjack And a Car who must Sink a Lumberjack ...",
+              "category": "Documentary",
+              "price": 2.99,
+              "length": 50,
+              "rating": "NC-17",
+              "actors": "NICK WAHLBERG, BOB FAWCETT, CAMERON STREEP, RAY JOHANSSON, JULIANNE DENCH"
+            }
+          ]
+        },
+        {
+          "name": "nicer_but_slower_film_list",
+          "type": "view",
+          "rowCount": 1000,
+          "columns": [
+            {
+              "name": "FID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "title",
+              "type": "VARCHAR(128)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "category",
+              "type": "VARCHAR(25)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "price",
+              "type": "DECIMAL(4,2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "length",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "rating",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "actors",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "FID": 1,
+              "title": "ACADEMY DINOSAUR",
+              "description": "A Epic Drama of a Feminist And a Mad Scientist who must Battle a Teacher in T...",
+              "category": "Documentary",
+              "price": 0.99,
+              "length": 86,
+              "rating": "PG",
+              "actors": "Penelope Guiness, Christian Gable, Lucille Tracy, Sandra Peck, Johnny Cage, M..."
+            },
+            {
+              "FID": 2,
+              "title": "ACE GOLDFINGER",
+              "description": "A Astounding Epistle of a Database Administrator And a Explorer who must Find...",
+              "category": "Horror",
+              "price": 4.99,
+              "length": 48,
+              "rating": "G",
+              "actors": "Bob Fawcett, Minnie Zellweger, Sean Guiness, Chris Depp"
+            },
+            {
+              "FID": 3,
+              "title": "ADAPTATION HOLES",
+              "description": "A Astounding Reflection of a Lumberjack And a Car who must Sink a Lumberjack ...",
+              "category": "Documentary",
+              "price": 2.99,
+              "length": 50,
+              "rating": "NC-17",
+              "actors": "Nick Wahlberg, Bob Fawcett, Cameron Streep, Ray Johansson, Julianne Dench"
+            }
+          ]
+        },
+        {
+          "name": "sales_by_film_category",
+          "type": "view",
+          "rowCount": 16,
+          "columns": [
+            {
+              "name": "category",
+              "type": "VARCHAR(25)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "total_sales",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "category": "Sports",
+              "total_sales": 5314.21
+            },
+            {
+              "category": "Sci-Fi",
+              "total_sales": 4756.98
+            },
+            {
+              "category": "Animation",
+              "total_sales": 4656.3
+            }
+          ]
+        },
+        {
+          "name": "sales_by_store",
+          "type": "view",
+          "rowCount": 2,
+          "columns": [
+            {
+              "name": "store",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "manager",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "total_sales",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "store": "Woodridge,Australia",
+              "manager": "Jon Stephens",
+              "total_sales": 33726.77
+            },
+            {
+              "store": "Lethbridge,Canada",
+              "manager": "Mike Hillyer",
+              "total_sales": 33679.79
+            }
+          ]
+        },
+        {
+          "name": "staff_list",
+          "type": "view",
+          "rowCount": 2,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "TEXT",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "address",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "zip code",
+              "type": "VARCHAR(10)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "phone",
+              "type": "VARCHAR(20)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "city",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "country",
+              "type": "VARCHAR(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "SID",
+              "type": "INTEGER",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "ID": 1,
+              "name": "Mike Hillyer",
+              "address": "23 Workhaven Lane",
+              "zip code": "",
+              "phone": "14033335568",
+              "city": "Lethbridge",
+              "country": "Canada",
+              "SID": 1
+            },
+            {
+              "ID": 2,
+              "name": "Jon Stephens",
+              "address": "1411 Lillydale Drive",
+              "zip code": "",
+              "phone": "6172235589",
+              "city": "Woodridge",
+              "country": "Australia",
+              "SID": 2
+            }
+          ]
+        }
+      ]
+    },
+    "university": {
+      "id": "university",
+      "label": "University Database",
+      "description": "ฐานข้อมูลมหาวิทยาลัย (นักศึกษา อาจารย์ รายวิชา ภาควิชา การลงทะเบียน ห้องเรียน)",
+      "fileUrl": "/databases/university.sqlite",
+      "sizeBytes": 102400,
+      "tables": [
+        {
+          "name": "advisor",
+          "type": "table",
+          "rowCount": 9,
+          "columns": [
+            {
+              "name": "s_ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "i_ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "s_ID",
+              "table": "student",
+              "to": "ID"
+            },
+            {
+              "from": "i_ID",
+              "table": "instructor",
+              "to": "ID"
+            }
+          ],
+          "sampleRows": [
+            {
+              "s_ID": "00128",
+              "i_ID": "45565"
+            },
+            {
+              "s_ID": "12345",
+              "i_ID": "10101"
+            },
+            {
+              "s_ID": "23121",
+              "i_ID": "76543"
+            }
+          ]
+        },
+        {
+          "name": "classroom",
+          "type": "table",
+          "rowCount": 5,
+          "columns": [
+            {
+              "name": "building",
+              "type": "varchar(15)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "room_number",
+              "type": "varchar(7)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "capacity",
+              "type": "numeric(4,0)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "building": "Packard",
+              "room_number": "101",
+              "capacity": 500
+            },
+            {
+              "building": "Painter",
+              "room_number": "514",
+              "capacity": 10
+            },
+            {
+              "building": "Taylor",
+              "room_number": "3128",
+              "capacity": 70
+            }
+          ]
+        },
+        {
+          "name": "course",
+          "type": "table",
+          "rowCount": 13,
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "title",
+              "type": "varchar(50)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "dept_name",
+              "type": "varchar(20)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "credits",
+              "type": "numeric(2,0)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "dept_name",
+              "table": "department",
+              "to": "dept_name"
+            }
+          ],
+          "sampleRows": [
+            {
+              "course_id": "BIO-101",
+              "title": "Intro. to Biology",
+              "dept_name": "Biology",
+              "credits": 4
+            },
+            {
+              "course_id": "BIO-301",
+              "title": "Genetics",
+              "dept_name": "Biology",
+              "credits": 4
+            },
+            {
+              "course_id": "BIO-399",
+              "title": "Computational Biology",
+              "dept_name": "Biology",
+              "credits": 3
+            }
+          ]
+        },
+        {
+          "name": "department",
+          "type": "table",
+          "rowCount": 7,
+          "columns": [
+            {
+              "name": "dept_name",
+              "type": "varchar(20)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "building",
+              "type": "varchar(15)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "budget",
+              "type": "numeric(12,2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "dept_name": "Biology",
+              "building": "Watson",
+              "budget": 90000
+            },
+            {
+              "dept_name": "Comp. Sci.",
+              "building": "Taylor",
+              "budget": 100000
+            },
+            {
+              "dept_name": "Elec. Eng.",
+              "building": "Taylor",
+              "budget": 85000
+            }
+          ]
+        },
+        {
+          "name": "instructor",
+          "type": "table",
+          "rowCount": 12,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "varchar(20)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "dept_name",
+              "type": "varchar(20)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "salary",
+              "type": "numeric(8,2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "dept_name",
+              "table": "department",
+              "to": "dept_name"
+            }
+          ],
+          "sampleRows": [
+            {
+              "ID": "10101",
+              "name": "Srinivasan",
+              "dept_name": "Comp. Sci.",
+              "salary": 65000
+            },
+            {
+              "ID": "12121",
+              "name": "Wu",
+              "dept_name": "Finance",
+              "salary": 90000
+            },
+            {
+              "ID": "15151",
+              "name": "Mozart",
+              "dept_name": "Music",
+              "salary": 40000
+            }
+          ]
+        },
+        {
+          "name": "prereq",
+          "type": "table",
+          "rowCount": 7,
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "prereq_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "prereq_id",
+              "table": "course",
+              "to": "course_id"
+            },
+            {
+              "from": "course_id",
+              "table": "course",
+              "to": "course_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "course_id": "BIO-301",
+              "prereq_id": "BIO-101"
+            },
+            {
+              "course_id": "BIO-399",
+              "prereq_id": "BIO-101"
+            },
+            {
+              "course_id": "CS-190",
+              "prereq_id": "CS-101"
+            }
+          ]
+        },
+        {
+          "name": "section",
+          "type": "table",
+          "rowCount": 15,
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "sec_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "semester",
+              "type": "varchar(6)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "year",
+              "type": "numeric(4,0)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "building",
+              "type": "varchar(15)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "room_number",
+              "type": "varchar(7)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "time_slot_id",
+              "type": "varchar(4)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "building",
+              "table": "classroom",
+              "to": "building"
+            },
+            {
+              "from": "room_number",
+              "table": "classroom",
+              "to": "room_number"
+            },
+            {
+              "from": "course_id",
+              "table": "course",
+              "to": "course_id"
+            }
+          ],
+          "sampleRows": [
+            {
+              "course_id": "BIO-101",
+              "sec_id": "1",
+              "semester": "Summer",
+              "year": 2009,
+              "building": "Painter",
+              "room_number": "514",
+              "time_slot_id": "B"
+            },
+            {
+              "course_id": "BIO-301",
+              "sec_id": "1",
+              "semester": "Summer",
+              "year": 2010,
+              "building": "Painter",
+              "room_number": "514",
+              "time_slot_id": "A"
+            },
+            {
+              "course_id": "CS-101",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009,
+              "building": "Packard",
+              "room_number": "101",
+              "time_slot_id": "H"
+            }
+          ]
+        },
+        {
+          "name": "student",
+          "type": "table",
+          "rowCount": 13,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "name",
+              "type": "varchar(20)",
+              "notNull": true,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "dept_name",
+              "type": "varchar(20)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "tot_cred",
+              "type": "numeric(3,0)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "dept_name",
+              "table": "department",
+              "to": "dept_name"
+            }
+          ],
+          "sampleRows": [
+            {
+              "ID": "00128",
+              "name": "Zhang",
+              "dept_name": "Comp. Sci.",
+              "tot_cred": 102
+            },
+            {
+              "ID": "12345",
+              "name": "Shankar",
+              "dept_name": "Comp. Sci.",
+              "tot_cred": 32
+            },
+            {
+              "ID": "19991",
+              "name": "Brandt",
+              "dept_name": "History",
+              "tot_cred": 80
+            }
+          ]
+        },
+        {
+          "name": "takes",
+          "type": "table",
+          "rowCount": 22,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "course_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "sec_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "semester",
+              "type": "varchar(6)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "year",
+              "type": "numeric(4,0)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "grade",
+              "type": "varchar(2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "ID",
+              "table": "student",
+              "to": "ID"
+            },
+            {
+              "from": "course_id",
+              "table": "section",
+              "to": "course_id"
+            },
+            {
+              "from": "sec_id",
+              "table": "section",
+              "to": "sec_id"
+            },
+            {
+              "from": "semester",
+              "table": "section",
+              "to": "semester"
+            },
+            {
+              "from": "year",
+              "table": "section",
+              "to": "year"
+            }
+          ],
+          "sampleRows": [
+            {
+              "ID": "00128",
+              "course_id": "CS-101",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009,
+              "grade": "A"
+            },
+            {
+              "ID": "00128",
+              "course_id": "CS-347",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009,
+              "grade": "A-"
+            },
+            {
+              "ID": "12345",
+              "course_id": "CS-101",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009,
+              "grade": "C"
+            }
+          ]
+        },
+        {
+          "name": "teaches",
+          "type": "table",
+          "rowCount": 15,
+          "columns": [
+            {
+              "name": "ID",
+              "type": "varchar(5)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "course_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "sec_id",
+              "type": "varchar(8)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "semester",
+              "type": "varchar(6)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "year",
+              "type": "numeric(4,0)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [
+            {
+              "from": "ID",
+              "table": "instructor",
+              "to": "ID"
+            },
+            {
+              "from": "course_id",
+              "table": "section",
+              "to": "course_id"
+            },
+            {
+              "from": "sec_id",
+              "table": "section",
+              "to": "sec_id"
+            },
+            {
+              "from": "semester",
+              "table": "section",
+              "to": "semester"
+            },
+            {
+              "from": "year",
+              "table": "section",
+              "to": "year"
+            }
+          ],
+          "sampleRows": [
+            {
+              "ID": "10101",
+              "course_id": "CS-101",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009
+            },
+            {
+              "ID": "10101",
+              "course_id": "CS-315",
+              "sec_id": "1",
+              "semester": "Spring",
+              "year": 2010
+            },
+            {
+              "ID": "10101",
+              "course_id": "CS-347",
+              "sec_id": "1",
+              "semester": "Fall",
+              "year": 2009
+            }
+          ]
+        },
+        {
+          "name": "time_slot",
+          "type": "table",
+          "rowCount": 20,
+          "columns": [
+            {
+              "name": "time_slot_id",
+              "type": "varchar(4)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "day",
+              "type": "varchar(1)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "start_hr",
+              "type": "numeric(2)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "start_min",
+              "type": "numeric(2)",
+              "notNull": false,
+              "pk": true,
+              "defaultValue": null
+            },
+            {
+              "name": "end_hr",
+              "type": "numeric(2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            },
+            {
+              "name": "end_min",
+              "type": "numeric(2)",
+              "notNull": false,
+              "pk": false,
+              "defaultValue": null
+            }
+          ],
+          "foreignKeys": [],
+          "sampleRows": [
+            {
+              "time_slot_id": "A",
+              "day": "M",
+              "start_hr": 8,
+              "start_min": 0,
+              "end_hr": 8,
+              "end_min": 50
+            },
+            {
+              "time_slot_id": "A",
+              "day": "W",
+              "start_hr": 8,
+              "start_min": 0,
+              "end_hr": 8,
+              "end_min": 50
+            },
+            {
+              "time_slot_id": "A",
+              "day": "F",
+              "start_hr": 8,
+              "start_min": 0,
+              "end_hr": 8,
+              "end_min": 50
+            }
+          ]
+        }
+      ],
+      "views": []
+    }
+  }
+}
